@@ -2,6 +2,24 @@
 
 设计文档在 [docs/](docs/index.md),这里只记每天做了什么、遇到什么问题。
 
+# 2026.11.30
+
+## G2 真机现场演示启动
+
+按[真机启动流程](run.txt)开启 SAM 3、MoveIt 和 Harness。用[分割客户端](harness/perception/sam3_client.py)对同一张真机录制帧连续请求四次，每次都得到红积木和笔各一个有效掩码，首轮 897 ms，后三轮 383–390 ms。MoveIt 启动后收到双臂、头、腰的反馈，进入 SERVO，五个控制器均已激活。[Harness](scripts/run_task.py) 识别出双手 omnipicker，进入 DeepSeek 交互提示符，留给现场人员输入任务。
+
+现场用中文退格后，最初的 DeepSeek 终端在读取下一条指令时遇到 UTF-8 解码错误并退出。随后确认现场的 GPT 真机 Harness 在启用 UTF-8 退格的终端前台运行，并已写入[本次 GPT 会话记录](traces/20261130_173827.jsonl)。
+
+## 同步 G2 抓取进度
+
+在[跨项目进度表](../status/work.md)登记了[真机抓起鼠标一次的记录](experience/pick_up_object.md)，并列出 MuJoCo 中沿鼠标短边和长边夹取的两种结果。[抓取评测](scenarios/pick.yaml)改用物体实际抬升判断成功，以及用头部 RGB-D 估计抓取位姿，均列为待评审的下一步。
+
+# 2026.11.25
+
+## 给其他 AI 的单文件交接
+
+新增 [robot_harness_single.py](reforence/robot_harness_single.py)，把启动、会话、模型工具循环、Gateway、ROS 后端和防回环绕障规划放在一个可单独发送的 Python 阅读快照里。文件头按真机、仿真和假机器人分别记录已验证能力及待验证项。根目录 [DEVLOG.md](DEVLOG.md) 指向这份已有的[开发日志](devlog.md)，两个拼写共用同一份历史。
+
 # 2026.11.19
 
 ## 真机:夹爪状态能读了;手腕相机只有 RGB
